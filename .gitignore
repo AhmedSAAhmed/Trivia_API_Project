@@ -1,0 +1,21 @@
+# Local environment settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+.tempfile
+.workspace-config.json
+
+# Python environments and generated files
+venv/
+.venv/
+.venv-check/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Frontend dependencies and build output
+node_modules/
+/frontend/build/

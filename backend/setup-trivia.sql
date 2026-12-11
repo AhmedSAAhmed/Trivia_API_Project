@@ -1,0 +1,13 @@
+\set ON_ERROR_STOP on
+
+SELECT 'CREATE ROLE student'
+WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'student')
+\gexec
+
+ALTER ROLE student WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
+
+SELECT 'CREATE DATABASE trivia OWNER student ENCODING ''UTF-8'' TEMPLATE template0'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'trivia')
+\gexec
+
+GRANT CONNECT ON DATABASE trivia TO student;
